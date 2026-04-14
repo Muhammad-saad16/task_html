@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqareo - UAE Real Estate</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1512318492840-c52646db42da?w=1200&h=600&fit=crop') center/cover;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-balance: true;
+        }
+
+        .hero .highlight {
+            color: #999;
+        }
+
+        .hero .cta-btn {
+            background: white;
+            color: #000;
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .hero .cta-btn:hover {
+            transform: translateX(5px);
+            background: #f0f0f0;
+        }
+
+        /* Navigation */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .services-section .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .services-section .highlight {
+            color: #666;
+        }
+
+        .service-card {
+            background: #1a1a1a;
+            padding: 40px;
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .service-card:last-child {
+            border-bottom: none;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .service-content h3 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .service-text {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        /* Blog Section */
+        .blog-section {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+
+        .blog-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .blog-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .blog-header .highlight {
+            color: #999;
+        }
+
+        .blog-header-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .blog-card-content {
+            padding: 30px;
+        }
+
+        .blog-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .blog-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features-section {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1512318492840-c52646db42da?w=400&h=400&fit=crop') center/cover;
+            padding: 60px 30px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 350px;
+            position: relative;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .feature-btn {
+            align-self: flex-start;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .feature-btn:hover {
+            background: white;
+            color: #000;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-text .highlight {
+            color: #999;
+        }
+
+        .about-image {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #f5f5f5;
+            padding: 80px 20px;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .testimonials-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .testimonials-header .highlight {
+            color: #999;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .steps-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .steps-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .steps-title .highlight {
+            color: #999;
+        }
+
+        .step-item {
+            margin-bottom: 40px;
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 20px;
+        }
+
+        .step-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #999;
+            align-self: flex-start;
+        }
+
+        .step-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: #999;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 20px 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .newsletter {
+            margin-bottom: 40px;
+        }
+
+        .newsletter-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #666;
+            padding: 10px 0;
+            color: white;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .newsletter-input::placeholder {
+            color: #999;
+        }
+
+        .newsletter-submit {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-section .section-title {
+                font-size: 2rem;
+            }
+
+            .service-card {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+
+            .service-content h3 {
+                font-size: 2.5rem;
+            }
+
+            .blog-header {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-header h2 {
+                font-size: 2rem;
+            }
+
+            .features-section h2 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-home"></i> AQAREO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Find Your Place. <br><span class="highlight">We'll Help You Get There.</span></h1>
+            <button class="cta-btn">Let's Get Started <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container-fluid">
+            <h2 class="section-title">How <span class="highlight">Aqareo</span> <br>Can Help You</h2>
+            
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"></div>
+                    <div class="service-text">
+                        <p>Buy smarter with agents backed by UAE market expertise, legal guidance, and mortgage specialists dialed in to secure the best deal. We've navigated thousands of transactions across the Emirates.</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Buy</h3>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"></div>
+                    <div class="service-text">
+                        <p>Sell fast, sell at the right price. Your listing gets professional presentation, strategic pricing, and agents who don't stop until the right buyer signs.</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Sell</h3>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon"></div>
+                    <div class="service-text">
+                        <p>Access exclusive rental listings before they hit the open market — from short-term holiday homes to long-term leases across Dubai, Abu Dhabi, and Sharjah. Our agents know the landlords, the buildings, and the best deals.</p>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Rent</h3>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 60px; font-size: 1.1rem;">
+                Our certified agents guide you through every stage of <span class="highlight">UAE property with expert knowledge and reliable local support.</span>
+            </p>
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="cta-btn" style="background: #000; color: white; border: 1px solid white;">Get Started with Aqareo <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section" id="blog">
+        <div class="container-fluid">
+            <div class="blog-header">
+                <div>
+                    <h2>Blog & <span class="highlight">Resources</span></h2>
+                </div>
+                <div>
+                    <p class="blog-header-text">See how we've helped clients achieve their real estate dreams, one successful move at a time.</p>
+                    <button class="cta-btn" style="background: #000; color: white; margin-top: 30px;">Visit Our Blog <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1512318492840-c52646db42da?w=400&h=250&fit=crop" alt="Dubai Skyline">
+                    <div class="blog-card-content">
+                        <div class="blog-date">2026-02-23</div>
+                        <h3>Insights & Resources</h3>
+                        <p>Stay ahead of the UAE property market with expert insights, area guides, and investment tips.</p>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&h=250&fit=crop" alt="Dubai Marina">
+                    <div class="blog-card-content">
+                        <div class="blog-date">2026-02-02</div>
+                        <h3>January 2026 UAE Market Update</h3>
+                        <p>Inventory is rising across Dubai to start 2026. See how Downtown, Dubai Marina, and Business Bay markets are shaping up.</p>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=400&h=250&fit=crop" alt="Dubai Night">
+                    <div class="blog-card-content">
+                        <div class="blog-date">2025-12-25</div>
+                        <h3>The Dubai's Key: Why January is a Smart Time to Buy</h3>
+                        <p>Skip the rush—January brings serious sellers, better deals, and clearer choices. Discover why starting your property search now gives you the edge.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container-fluid">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Beyond <span class="highlight">Buying and Selling</span></h2>
+            <p style="font-size: 1.1rem; color: #ccc; max-width: 600px;">The UAE property market moves fast and so do we. Our experts offer continued support beyond the transaction, helping you protect and grow your investment in one of the world's most exciting real estate markets.</p>
+            <button class="cta-btn" style="background: white; color: #000; margin-top: 30px;">Discover Our Services <i class="fas fa-arrow-right"></i></button>
+
+            <div class="features-grid" style="margin-top: 60px;">
+                <div class="feature-card">
+                    <h3>Mortgage & Home Finance</h3>
+                    <p>Helping you secure UAE home financing with flexible solutions tailored to residents and investors.</p>
+                    <button class="feature-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Property Management</h3>
+                    <p>Let us handle the details so you can enjoy the returns.</p>
+                    <button class="feature-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Off-Plan & Development Advisory</h3>
+                    <p>Expert guidance through UAE's booming off-plan market with trusted developer connections.</p>
+                    <button class="feature-btn">Learn More <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container-fluid">
+            <div class="about-content">
+                <div>
+                    <h2>This isn't just <span class="highlight">about property.</span></h2>
+                    <p style="margin-top: 40px; font-size: 1.05rem; line-height: 1.8;">It's about ambition. Lifestyle. Building something that lasts. Whether you're relocating, investing, or finding your forever home in the UAE — <span class="highlight">you're looking for the right fit.</span> <span class="highlight">That's exactly what Aqareo helps you find.</span></p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=300&fit=crop" alt="Luxury Home">
+                    <img src="https://images.unsplash.com/photo-1512318492840-c52646db42da?w=300&h=300&fit=crop" alt="Dubai Building">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Agents Section -->
+    <section class="about-section" style="background: #f5f5f5;">
+        <div class="container-fluid">
+            <div class="about-content">
+                <div style="order: 2;">
+                    <h2>Own <span class="highlight">UAE Real Estate</span></h2>
+                    <p style="margin-top: 40px; font-size: 0.95rem; color: #666; line-height: 1.8;">At Aqareo, our agents don't just represent the brand <span class="highlight">they grow with it.</span> <span class="highlight">We equip top performers with the tools, leads, and support to build a thriving career across Dubai, Abu Dhabi, Sharjah, and beyond.</span> <span class="highlight">You're not just closing deals</span> you're building a legacy in one of the world's most dynamic property markets.</p>
+                    <button class="cta-btn" style="background: #000; color: white; margin-top: 30px;">Join Aqareo <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="about-image" style="order: 1;">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=300&h=300&fit=crop" alt="Real Estate Office">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=300&h=300&fit=crop" alt="Modern Building">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why FIND Section -->
+    <section class="about-section">
+        <div class="container-fluid">
+            <div class="about-content">
+                <div>
+                    <h2><span class="highlight">Why FIND</span></h2>
+                    <h2>Your goals are evolving. Don't just find property—find your future.</h2>
+                    <p style="margin-top: 40px; font-size: 0.95rem; color: #666; line-height: 1.8;"><span class="highlight">We guide you through the UAE real estate market with clarity and confidence.</span></p>
+                </div>
+            </div>
+
+            <div class="steps-content" style="margin-top: 80px;">
+                <div>
+                    <h3 style="font-size: 2rem; margin-bottom: 40px;">Steps:</h3>
+                    <div class="step-item">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Talk to a Real Expert</h3>
+                            <p>We connect you with a UAE-certified agent who truly listens</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>Get Clarity</h3>
+                            <p>We define what you actually need, not just what's available in the market.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Move Forward</h3>
+                            <p>We find the property that fits and make the deal happen.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div style="text-align: center;">
+                        <button class="cta-btn" style="background: #000; color: white;">Start Your Search <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container-fluid">
+            <div class="testimonials-header">
+                <h2>Don't Take <span class="highlight">Our Word for It.</span></h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-image" style="background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=250&fit=crop') center/cover;"></div>
+                    <div class="testimonial-text">
+                        "Michael was a great realtor. Such a hard worker, dedicated to helping us find the perfect neighborhood, price point and home. He's a workaholic so he was available morning, noon and night. Tireless and dedicated. Would recommend him 100%!"
+                    </div>
+                    <div class="testimonial-author">BERNADETTE HOGAN</div>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-image" style="background: url('https://images.unsplash.com/photo-1512318492840-c52646db42da?w=400&h=250&fit=crop') center/cover;"></div>
+                    <div class="testimonial-text">
+                        "Working with the Aqareo team was seamless. They understood exactly what we needed and made the entire process smooth and stress-free. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">JOHN SMITH</div>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-image" style="background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&h=250&fit=crop') center/cover;"></div>
+                    <div class="testimonial-text">
+                        "Excellent service and professional guidance throughout our real estate journey. The team's expertise in the UAE market is unmatched. Thank you!"
+                    </div>
+                    <div class="testimonial-author">SARAH JOHNSON</div>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container-fluid">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Find Your Place. We'll Help You Get There.</h1>
+                <button class="cta-btn" style="background: white; color: #000;">Let's Get Started <i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <form style="display: flex; gap: 10px;">
+                        <input type="email" class="newsletter-input" placeholder="Enter address">
+                        <button type="submit" class="newsletter-submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Agents</a></li>
+                        <li><a href="#">Join</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Social</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                        <a href="#"><i class="fab fa-youtube"></i> Youtube</a>
+                        <a href="#"><i class="fab fa-linkedin"></i> Linkedin</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-content" style="margin-top: 40px; border-top: 1px solid #333; padding-top: 40px;">
+                <div class="footer-section">
+                    <h4>Head Office</h4>
+                    <p style="color: #ccc; font-size: 0.9rem;">802, BB Building, Al Barsha 1, Dubai, UAE</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Email Us</h4>
+                    <p style="color: #ccc; font-size: 0.9rem;">hello@findrealstate.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Call Us</h4>
+                    <p style="color: #ccc; font-size: 0.9rem;">+1212 994 9965</p>
+                </div>
+            </div>
+
+            <div class="footer-logo">
+                <i class="fas fa-home"></i> AQAREO
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Fair Housing Notice</a>
+                    <a href="#">Operating Procedure</a>
+                    <a href="#">Press</a>
+                    <a href="#">Housing Choice Vouchers Welcome</a>
+                </div>
+                <div>Copyright © 2026</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
